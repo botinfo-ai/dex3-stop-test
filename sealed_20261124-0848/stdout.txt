@@ -1,0 +1,53 @@
+MODEL nu 7 timestep 0.002 kp 500.0 forcerange [2.45, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4] frictionloss as published 0.3 rows ['hold_target', 'zero_cmd', 'limp_0.3', 'limp_0.27', 'limp_0.44', 'limp_0.61', 'limp_1.12', 'limpmap_0.44_1.12', 'cap_0.49', 'capmap_0.49_0.86']
+CONTROL no hand: pull at 3 cm (N) r8 1.04 r10 1.04
+PROGRESS A h 0.015 rows 192 elapsed_s 22.2
+PROGRESS A h 0.02 rows 384 elapsed_s 35.1
+PROGRESS A h 0.025 rows 576 elapsed_s 40.7
+PROGRESS B rows 560 elapsed_s 124.5
+A STATUS {'not_held': 451, 'held': 29, 'overlap': 96}
+B STATUS {'not_trapped': 434, 'trapped': 126}
+TABLE ALL (out on 7 shifts) | MODE | box dropped | finger escaped by 20 N out / along | median pull out / along (N)
+ROW hold_target  | 4/29 | 0/25  99/101 | None  11.82
+ROW zero_cmd     | 22/29 | 25/25  101/101 | 1.1  1.04
+ROW limp_0.3     | 8/29 | 15/25  101/101 | 5.5  3.68
+ROW limp_0.27    | 7/29 | 11/25  101/101 | 9.32  3.56
+ROW limp_0.44    | 4/29 | 8/25  101/101 | 6.96  4.06
+ROW limp_0.61    | 5/29 | 3/25  101/101 | 8.42  4.44
+ROW limp_1.12    | 5/29 | 2/25  101/101 | 10.97  5.02
+ROW limpmap_0.44_1.12 | 6/29 | 9/25  101/101 | 8.12  4.08
+ROW cap_0.49     | 5/29 | 2/25  101/101 | 10.48  8.32
+ROW capmap_0.49_0.86 | 3/29 | 2/25  101/101 | 10.9  8.22
+TABLE ORIGINAL GRID (3 shifts, = 20261122-1200) | MODE | box dropped | finger escaped by 20 N out / along | median pull out / along (N)
+ROW hold_target  | 4/29 | 0/9  99/101 | None  11.82
+ROW zero_cmd     | 22/29 | 9/9  101/101 | 1.16  1.04
+ROW limp_0.3     | 8/29 | 6/9  101/101 | 5.81  3.68
+ROW limp_0.27    | 7/29 | 5/9  101/101 | 10.88  3.56
+ROW limp_0.44    | 4/29 | 2/9  101/101 | 6.98  4.06
+ROW limp_0.61    | 5/29 | 0/9  101/101 | None  4.44
+ROW limp_1.12    | 5/29 | 0/9  101/101 | None  5.02
+ROW limpmap_0.44_1.12 | 6/29 | 2/9  101/101 | 9.49  4.08
+ROW cap_0.49     | 5/29 | 1/9  101/101 | 10.22  8.32
+ROW capmap_0.49_0.86 | 3/29 | 0/9  101/101 | None  8.22
+P1 HOLDS limp drops by F {0.27: 7, 0.44: 4, 0.61: 5, 1.12: 5}
+P2 HOLDS out escapes limp_0.44 8 / 25 limp_1.12 2 / 25
+P3 HOLDS map (6, 9) uniform (4, 8)
+P4 FAILS cap_0.49 drops 5 hold_target drops 4 cap_0.49 out escapes 2 / 25 pulls 10.48 8.32
+P5 HOLDS limp_0.44 out share 0.32 median 6.96
+P6 mode hold_target drop 0.138 escape_min 0.0 pulls None 11.82 no
+P6 mode zero_cmd drop 0.759 escape_min 1.0 pulls 1.1 1.04 no
+P6 mode limp_0.3 drop 0.276 escape_min 0.6 pulls 5.5 3.68 no
+P6 mode limp_0.27 drop 0.241 escape_min 0.44 pulls 9.32 3.56 no
+P6 mode limp_0.44 drop 0.138 escape_min 0.32 pulls 6.96 4.06 no
+P6 mode limp_0.61 drop 0.172 escape_min 0.12 pulls 8.42 4.44 no
+P6 mode limp_1.12 drop 0.172 escape_min 0.08 pulls 10.97 5.02 no
+P6 mode limpmap_0.44_1.12 drop 0.207 escape_min 0.36 pulls 8.12 4.08 no
+P6 mode cap_0.49 drop 0.172 escape_min 0.08 pulls 10.48 8.32 no
+P6 mode capmap_0.49_0.86 drop 0.103 escape_min 0.08 pulls 10.9 8.22 no
+P6 HOLDS: no row does both jobs
+R1 HOLDS {'hold_target': (4, 0, 99), 'zero_cmd': (22, 25, 101), 'limp_0.3': (8, 15, 101)}
+R2 HOLDS {'hold_target': (4, 0, 99), 'zero_cmd': (22, 25, 101), 'limp_0.3': (8, 15, 101), 'limp_0.27': (7, 11, 101), 'limp_0.44': (4, 8, 101), 'limp_0.61': (5, 3, 101), 'limp_1.12': (5, 2, 101), 'limpmap_0.44_1.12': (6, 9, 101), 'cap_0.49': (5, 2, 101), 'capmap_0.49_0.86': (3, 2, 101)}
+MINE drops by gravity limp_0.3 {'+z': [4, 4], '-x': [0, 7], '+x': [3, 5], '-y': [0, 6], '+y': [1, 6], '-z': [0, 1]}
+MINE drops by gravity limp_0.44 {'+z': [3, 4], '-x': [0, 7], '+x': [1, 5], '-y': [0, 6], '+y': [0, 6], '-z': [0, 1]}
+MINE drops by gravity limp_1.12 {'+z': [3, 4], '-x': [0, 7], '+x': [2, 5], '-y': [0, 6], '+y': [0, 6], '-z': [0, 1]}
+MINE drops by gravity cap_0.49 {'+z': [3, 4], '-x': [0, 7], '+x': [2, 5], '-y': [0, 6], '+y': [0, 6], '-z': [0, 1]}
+ELAPSED_TOTAL_S 124.5
